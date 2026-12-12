@@ -111,10 +111,10 @@ html[dir=ltr] .send .i{transform:none;margin-inline-end:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #splash{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
-#splash.hide{opacity:0;pointer-events:none}
+#splash.hide{opacity:0;pointer-events:none}@keyframes spOut{to{opacity:0;visibility:hidden;pointer-events:none}}#splash{animation:spOut .4s ease 9s forwards}
 #splash video{width:100%;height:100%;object-fit:cover}
 </style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
-<div id="splash"><video id="splashVideo" src="darna_splash_hq.mp4" muted playsinline autoplay preload="auto"></video></div>
+<div id="splash" onclick="this.style.display='none'"><video id="splashVideo" src="darna_splash_hq.mp4" muted playsinline autoplay preload="auto"></video></div>
 <script>
 (function(){
   var sp=document.getElementById('splash'),v=document.getElementById('splashVideo'),done=false;
@@ -126,7 +126,7 @@ html[dir=ltr] .send .i{transform:none;margin-inline-end:0}
   v.addEventListener('ended',close);v.addEventListener('error',close);
   setTimeout(close,8000);
   var p=v.play();if(p&&p.catch)p.catch(close);
-  sp.addEventListener('click',function(e){e.stopPropagation();fs();close()});
+  sp.addEventListener('click',function(e){e.stopPropagation();fs();close()});sp.addEventListener('touchend',function(){fs();close()},{passive:true});
   document.addEventListener('click',fs,{once:true});
 })();
 </script>
