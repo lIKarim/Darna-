@@ -3,7 +3,7 @@
   "short_name": "Darna",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#ffffff",
